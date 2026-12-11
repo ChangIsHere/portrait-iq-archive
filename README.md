@@ -1,5 +1,36 @@
 # Portrait IQ
 
+**Chang Zhou · Software development for a GE HealthCare–sponsored capstone**
+
+University of Wisconsin–Madison · CS 620 Industry Capstone · Fall 2026
+
+I developed features that helped field engineers set up a diagnostic run,
+control its impact on the target system, and review what happened afterward.
+This portfolio archive preserves the team's code and Git history. The
+contributions below describe my work within that team.
+
+## My contributions
+
+- **Diagnostic setup.** Built the connection setup flow so engineers can
+  check whether a target is reachable and reuse its address for diagnostics.
+  See the [connection setup implementation](backend/app/connection_setup.py).
+- **Log collection and audit.** Added optional CMS log acquisition to the
+  existing background pipeline, with live CMS configuration dependent on
+  sponsor confirmation. Developed the audit timeline and filtering used to
+  review diagnostic-session activity. See the
+  [log source API](backend/app/sources/routes.py) and
+  [audit API](backend/app/audit_routes.py).
+- **Safer diagnostic runs.** Added a configurable delay between Netshoot
+  checks and size limits with truncation warnings for its reports. See the
+  [Netshoot collector](backend/app/collectors/netshoot.py).
+- **Workstation validation.** Verified startup, uploads, and ZIP downloads on
+  Windows and documented the same test procedure for Linux. See the
+  [workstation smoke-test guide](docs/workstation-smoke-test.md).
+
+Original team repository: [nehasrinivasula/portrait-iq](https://github.com/nehasrinivasula/portrait-iq).
+
+## About the project
+
 An intelligent diagnostic platform for GE HealthCare's Portrait Mobile
 patient-monitoring ecosystem. Portrait IQ automates deployment, configuration,
 and execution of engineering analysis tools (Netshoot, UMF RTI, tshark/
