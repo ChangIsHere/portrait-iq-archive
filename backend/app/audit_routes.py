@@ -72,12 +72,14 @@ def list_audit_log(
         query = query.filter(AuditLogEntry.actor == actor)
     if action:
         query = query.filter(AuditLogEntry.action == action)
+    # Adjacent time windows share a boundary without returning its events twice.
     if normalized_since:
         query = query.filter(AuditLogEntry.timestamp >= normalized_since)
     if normalized_until:
         query = query.filter(AuditLogEntry.timestamp < normalized_until)
 
     total = query.with_entities(func.count(AuditLogEntry.id)).scalar() or 0
+    # Break timestamp ties by ID so equal timestamps have a stable page order.
     if order == "desc":
         ordering = (AuditLogEntry.timestamp.desc(), AuditLogEntry.id.desc())
     else:

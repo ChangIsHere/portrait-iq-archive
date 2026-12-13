@@ -33,8 +33,11 @@ def run_acquire(db: Session, task: BackgroundTask, progress) -> tuple[dict, Opti
         options=p.get("options") or {}, job_id=p.get("job_id"), ingest=bool(p.get("ingest")),
         progress=progress,
     )
+    # Report the category saved with the queued task, which may outlive a settings change.
     if category := p.get("cms_event_category"):
         result.notes.insert(0, f"CMS collection used configured Axone event category {category}.")
+    # The worker has the final acquisition counts. Use the initiating session
+    # so the outcome can be linked to the request even after sign-out.
     if action := p.get("audit_action"):
         log_action(
             db, task.requested_by, action,
