@@ -282,6 +282,12 @@ def read_results(job_id: str) -> list[dict[str, Any]]:
     return json.loads(path.read_text()) if path.is_file() else []
 
 
+# Design note: results.json is rewritten in full after every collector
+# finishes, success or failure, instead of being appended to. The file is
+# small, and persisting each step before the next one starts means the
+# polling frontend, the packaging/reporting readers, and a post-crash
+# restart all see every finished tool's outcome, not just the last one.
+# — Chang Zhou
 def _record(job_id: str, results: list, result: CollectorResult | dict) -> None:
     results.append(asdict(result) if isinstance(result, CollectorResult) else result)
     path = job_output_dir(job_id) / "results.json"
