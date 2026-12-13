@@ -213,6 +213,8 @@ def acquire_cms_logs(
     """
     category = _cms_event_category()
     options = dict(req.options)
+    # Preserve the requested time window and device scope. Only the event
+    # category comes from the server, regardless of what the caller supplied.
     options["event_category"] = str(category)
     cms_request = req.model_copy(update={"options": options})
     return _start(

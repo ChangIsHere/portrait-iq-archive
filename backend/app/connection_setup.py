@@ -31,6 +31,8 @@ def tool_host_interfaces() -> list[str]:
 
 def inspect_connection(ip_address: str, mode: str) -> ConnectResponse:
     """Build safe prefilled settings without storing connection credentials."""
+    # Keep reachability separate from configuration so callers can show the
+    # starting settings even when neither TCP port responds.
     connectivity = check_connectivity(ip_address, list(CONNECTION_PORTS), 3.0)
     notes = [
         "Connectivity is a bounded TCP preflight on ports 22 and 443; it does not authenticate to the target.",

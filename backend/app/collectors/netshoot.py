@@ -146,6 +146,8 @@ class NetshootCollector(Collector):
 
         records, warnings, outcomes = [], [], []
         for index, check in enumerate(checks):
+            # The delay is between completed checks; packet timing inside a
+            # check is controlled by the command that runs in the pod.
             if index:
                 sleep(self.check_interval_seconds)
             res = self._runner.exec(self._pod, check.argv, self.CHECK_TIMEOUT_S)
@@ -169,6 +171,8 @@ class NetshootCollector(Collector):
         cap = self.limits.max_output_mb * 1024 * 1024
         encoded = []
         size = 2  # JSON array brackets
+        # Keep a prefix of whole records so the capped report remains valid
+        # JSON. The outcomes above still include checks omitted from the file.
         for record in records:
             item = json.dumps(record).encode("utf-8")
             size += len(item) + bool(encoded)
