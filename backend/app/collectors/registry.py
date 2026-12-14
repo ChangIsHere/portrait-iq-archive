@@ -63,6 +63,9 @@ class PluginRegistry:
                 f"{cls.__name__}.name must be 2-32 lowercase letters, digits or "
                 f"underscores, starting with a letter; got {cls.name!r}"
             )
+        # Re-registering the same class is harmless (decorator use, reloads),
+        # but a different class under a taken name is rejected so one plugin
+        # can never silently shadow another.
         existing = self._plugins.get(cls.name)
         if existing is not None and existing is not cls:
             raise ValueError(
