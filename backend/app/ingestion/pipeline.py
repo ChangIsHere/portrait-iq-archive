@@ -191,6 +191,8 @@ def ingest_directory(
     so one corrupt hour doesn't hide the other 34, but records the failure on
     its IngestResult — callers must check `.ok`, not assume success."""
     results: list[IngestResult] = []
+    # The set dedupes files matched by more than one pattern, and sorting
+    # keeps the ingest order (and so the results order) deterministic.
     files = sorted({p for pattern in patterns for p in Path(dir_path).glob(pattern)})
     for path in files:
         try:
