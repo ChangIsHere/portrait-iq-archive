@@ -76,6 +76,9 @@ def _counted(rows: Iterable[EventRow], counter: list) -> Iterable[EventRow]:
 
 
 def _run_locked(db: Session, job_id: str, rules: tuple) -> list[Signal]:
+    # Design note: the scan finishes before the old signals are deleted below,
+    # so a scan that fails partway leaves the previous findings in place
+    # rather than an empty collection. — Chang Zhou
     scanned = [0]
     found = scan(_counted(iter_events(db, job_id), scanned), rules)
 
