@@ -20,6 +20,9 @@ def all_sources() -> list[LogSource]:
     return list(_SOURCES.values())
 
 
+# Registration order is the order all_sources() returns (dicts keep
+# insertion order), and the sources list endpoint returns that order
+# as-is, so local import is listed before Axone and Box.
 def _register_defaults() -> None:
     from app.sources.axone_export import AxoneLogExportSource
     from app.sources.box import BoxSource
