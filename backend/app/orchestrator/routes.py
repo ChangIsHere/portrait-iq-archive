@@ -301,6 +301,10 @@ def start_job(
     for plugin in plugins:
         plugin.namespace = namespace
 
+    # Only allowlisted option keys are copied into the stored configuration:
+    # a new plugin option is left out (not persisted) until it is named here,
+    # so an option carrying a secret cannot leak into the job record by default.
+    # — Chang Zhou
     configuration = {
         "target_ip": target_ip, "namespace": namespace,
         "cpu_limit_pct": limits.cpu_pct, "mem_limit_mb": limits.mem_mb,
