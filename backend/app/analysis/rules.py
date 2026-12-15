@@ -42,6 +42,9 @@ class Matcher:
     levels: Optional[frozenset] = None          # None: any level
     exclude: Optional[re.Pattern] = None        # if this also matches, the matcher does not
 
+    # The exclude pattern is a veto checked only after the main pattern
+    # hits: it lets a broad rule carve out a case a narrower rule owns
+    # (request_timeout excluding ping, which ping_timeout counts instead).
     def matches(self, level: str, message: str) -> bool:
         if self.levels is not None and level not in self.levels:
             return False
