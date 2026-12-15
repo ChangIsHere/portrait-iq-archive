@@ -86,6 +86,11 @@ class CheckOutcome:
     reason: str | None = None
 
 
+# The result keeps raw output and UI-safe output apart on purpose:
+# artifact_paths point at the tool's raw files on disk, while summary,
+# warnings, checks and details are the only parts written for the field
+# engineer to read. A plugin must never copy raw tool text into the
+# UI-facing fields; that boundary is what the privacy masking relies on.
 @dataclass
 class CollectorResult:
     tool: str
