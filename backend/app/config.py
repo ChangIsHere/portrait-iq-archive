@@ -354,6 +354,9 @@ def diagnostics_namespaces() -> list[str]:
     return list(dict.fromkeys(name.strip() for name in raw.split(",") if name.strip()))
 
 
+# The default tools namespace is always allowed, even when the extra
+# allowlist is empty; blank entries from stray commas are dropped rather
+# than treated as a namespace named ''.
 def allowed_tools_namespaces() -> set[str]:
     """Namespaces explicitly provisioned for diagnostic pods, including the default."""
     return {settings.tools_namespace, *(
