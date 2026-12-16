@@ -96,6 +96,9 @@ def login(credentials: LoginRequest, db: Session = Depends(get_db)):
             "invalid_credentials",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    # Order matters: creating the token assigns user.session_id, and
+    # start_session records that exact session; recording first would
+    # leave the issued token with no activity row and locked out.
     token, expires_at = create_access_token(user)
     start_session(db, user)
     log_action(db, user.id, "login", detail="outcome=success", session_id=user.session_id)
