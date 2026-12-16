@@ -23,6 +23,10 @@ TRACKED = frozenset({
 })
 
 
+# Filtering happens at read time, not here: every action is stored, and
+# TRACKED only decides what the Audit page and export show. Tightening or
+# widening TRACKED therefore reclassifies entries already recorded in the
+# current session instead of only affecting actions logged afterwards.
 def log_action(
     db: Session,
     actor: str,
