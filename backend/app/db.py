@@ -99,6 +99,10 @@ def _create_missing_indexes() -> None:
             index.create(bind=engine, checkfirst=True)
 
 
+# This check is deliberately narrow: it catches missing columns only, not
+# changed types or extra columns. That is enough for a development SQLite
+# file whose remedy is delete-and-restart, and it avoids pretending to be
+# a migration system the project does not have.
 def _check_schema_is_current() -> None:
     """create_all never alters existing tables. Fail early and say what to do."""
     insp, stale = inspect(engine), []
