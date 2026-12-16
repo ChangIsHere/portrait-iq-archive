@@ -90,6 +90,10 @@ class _Hit:
 
 # --- rules ------------------------------------------------------------------
 
+# Luhn is only one of two gates for card numbers (see _card_issuer_ok):
+# the checksum rejects most random digit runs, and the issuer prefix and
+# length reject most of what survives it. Either check alone would flag
+# far too many counters, ids and timestamps in diagnostic logs.
 def _luhn_ok(digits: str) -> bool:
     total, flip = 0, False
     for ch in reversed(digits):
