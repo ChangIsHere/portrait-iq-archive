@@ -125,6 +125,9 @@ def _unauthorized(detail: str, code: str) -> AuthError:
     )
 
 
+# Design note: every token check below (version, signature, subject,
+# expiry, session id) collapses into the same generic 401, so a caller
+# cannot probe which part of a forged token was wrong. — Chang Zhou
 def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
 ) -> User:
