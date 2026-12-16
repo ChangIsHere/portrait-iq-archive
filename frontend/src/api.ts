@@ -30,6 +30,9 @@ export const setUnauthorizedHandler = (fn: ((reason: SignOutReason) => void) | n
   onUnauthorized = fn;
 };
 
+// The 401/423 sign-out handler only fires when a token was sent: a failed
+// sign-in attempt also returns 401, and treating that as an expired
+// session would sign the user out of a session they never started.
 async function send(path: string, init: RequestInit): Promise<Response> {
   const token = tokenStore.get();
   const headers = new Headers(init.headers);
