@@ -23,6 +23,10 @@ from app.analysis.text import EXAMPLE_CHARS, masked, shape
 MAX_SHAPES = 5000            # distinct shapes tracked; the rest are counted but not listed
 
 
+# Counting note: per_rule credits every rule that matches an event, while
+# matched_events counts that event once, so per_rule can sum to more than
+# matched_events. Likewise unmatched_not_listed counts events whose shape
+# arrived after the MAX_SHAPES cap, not distinct shapes dropped.
 def coverage_report(db: Session, job_id: str, rules: tuple = RULES, top: int = 20) -> dict:
     total = matched = problems = problems_matched = overflow = 0
     per_rule: Counter = Counter()
