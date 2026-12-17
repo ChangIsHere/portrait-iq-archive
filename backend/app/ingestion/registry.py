@@ -68,6 +68,9 @@ def iter_events(
     report.parser = chosen.name
     report.source_file = path.name
     for event in chosen.parse(path, report):
+        # Observe before yielding, so the report already includes the
+        # event the caller is about to receive; a caller that stops
+        # early sees stats for exactly what it consumed, no more.
         report.observe(event)
         yield event
 
