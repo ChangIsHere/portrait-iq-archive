@@ -40,6 +40,10 @@ class _Acc:
             self.first = sorted(self.first)[:EVIDENCE_EACH_END]
             self.last = sorted(self.last)[-EVIDENCE_EACH_END:]
 
+    # Trimming only bounds the evidence kept for display; count and the
+    # per-device tally above still cover every match, so a busy rule is
+    # never understated just because its middle events were dropped.
+    # — Chang Zhou
     def evidence(self) -> list:
         first = sorted(self.first)[:EVIDENCE_EACH_END]
         last = sorted(self.last)[-EVIDENCE_EACH_END:]
