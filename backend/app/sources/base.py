@@ -99,6 +99,9 @@ class LogSource(ABC):
         """Scopes whose pulls already contain everything in `scope`, including
         `scope` itself. E.g. an "all devices" pull contains every device's
         lines. Used so the same log line is never fetched or stored twice."""
+        # Default is deliberately conservative: only the scope itself.
+        # A source that knows a broader pull covers narrower ones must
+        # say so explicitly, or dedupe would skip lines never fetched.
         return [scope]
 
     @abstractmethod
