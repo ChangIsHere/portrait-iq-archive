@@ -17,6 +17,9 @@ from app.models import AnalysisRun
 log = logging.getLogger(__name__)
 
 
+# Only "ingested" means new events were stored; acquired, unrecognized, or
+# duplicate files add none, so re-running for them would just reproduce the
+# same findings.
 def should_run(job_id, outcomes) -> bool:
     """A collection id and at least one file whose events were stored."""
     return bool(job_id) and any(getattr(o, "status", None) == "ingested" for o in outcomes)
