@@ -23,6 +23,9 @@ def findings_for(db: Session, job_id: str) -> list[SignalOut]:
     signals = db.query(Signal).filter(Signal.job_id == job_id).order_by(Signal.rule_id).all()
     if not signals:
         return []
+    # Evidence is fetched in two bulk queries, not per signal, so read cost
+    # stays flat as findings grow; the link query's rank order is what keeps
+    # each signal's evidence in the order analysis chose. — Chang Zhou
     links = (db.query(SignalEvidence).filter(SignalEvidence.signal_id.in_([s.id for s in signals]))
              .order_by(SignalEvidence.signal_id, SignalEvidence.rank).all())
     events = {e.id: e for e in db.query(E).filter(E.id.in_({l.event_id for l in links})).all()} if links else {}
