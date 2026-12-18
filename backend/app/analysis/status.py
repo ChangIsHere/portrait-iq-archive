@@ -26,6 +26,9 @@ def findings_status(db: Session, job_id: str, now: Optional[datetime] = None) ->
     state = run.status
     if state == "running" and now - run.ran_at > RUNNING_TOO_LONG:
         state = "failed"
+    # Staleness compares ingest time, not event time: a file that arrived
+    # after the run makes findings out of date even if its log lines are
+    # old, because those events were never scanned.
     latest_ingest = db.execute(select(func.max(IngestedFile.ingested_at)).where(IngestedFile.job_id == job_id)).scalar()
     stale = state in ("ok", "failed") and latest_ingest is not None and latest_ingest > run.ran_at
     return {
