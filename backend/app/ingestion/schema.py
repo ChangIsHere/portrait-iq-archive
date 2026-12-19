@@ -170,6 +170,10 @@ def _clean(value: Optional[str]) -> Optional[str]:
     return value or None
 
 
+# Design note: normalization and validation are split on purpose --
+# make_event() fixes what can be fixed (UTC, severity aliases, blanks),
+# then validate() re-checks the finished event, so hand-built events get
+# the same guarantees without a second set of rules. — Chang Zhou
 def make_event(
     *,
     timestamp: datetime,
