@@ -156,6 +156,10 @@ def _bounded(value: Optional[str], shape: re.Pattern) -> Optional[str]:
     return value if value and shape.match(value) else None
 
 
+# correlation_id is lowercased before it is stored, so a request and
+# its reply still pair up when the two lines log the same UUID in
+# different cases; command and status are not trusted just because a
+# rule captured them, they still have to pass _bounded's shape check.
 def classify(message: Optional[str], component: Optional[str],
              severity: Optional[str] = None) -> Optional[MessageInfo]:
     """What kind of exchange this line records, or None for ordinary lines.
