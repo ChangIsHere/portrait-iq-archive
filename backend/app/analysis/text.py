@@ -11,6 +11,9 @@ _DIGITS = re.compile(r"\d+")
 _SPACES = re.compile(r"\s+")
 
 
+# The hex fold requires both an a-f letter and a digit, so words made
+# only of a-f letters stay readable and plain numbers are left for the
+# digit pass below, which collapses them to "#" for grouping.
 def shape(message: str) -> str:
     """The message with what varies folded away, so repeats of one event group together."""
     text = _UUID.sub("<id>", message)
