@@ -84,6 +84,9 @@ class ParseReport:
         so the statistics describe what really came out the other end."""
         self.events_parsed += 1
         self.severity_counts[event.severity] += 1
+        # The cap only blocks new categories: ones already seen keep counting,
+        # so a file with many distinct values cannot grow this Counter
+        # without bound, while known categories stay accurate.
         if event.category is not None and (
             event.category in self.categories or len(self.categories) < self.MAX_CATEGORIES
         ):
