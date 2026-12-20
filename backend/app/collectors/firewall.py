@@ -44,6 +44,10 @@ class FirewallCollector(Collector):
             argv = self._ssh_argv(Path(scratch), target_ip)
             argv += [f"gehc@{target_ip}", "sudo", "-n", "firewall-cmd", "--zone=external", "--list-all"]
             result = self._run_ssh(argv)
+        # Design note: validation runs before the artifact is written, and the
+        # previous capture is removed up front, so a failed run cannot leave a
+        # stale or partial firewall-info.txt looking like a fresh result.
+        # — Chang Zhou
         if result.returncode != 0:
             # SSH and sudo output may contain host details; never put it in results.json.
             raise PluginError("Firewall settings could not be collected over SSH.")
