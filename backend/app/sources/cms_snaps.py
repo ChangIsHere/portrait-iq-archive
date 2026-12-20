@@ -31,6 +31,9 @@ def _read_remembered() -> set[str]:
     return {n for n in data if isinstance(n, str)} if isinstance(data, list) else set()
 
 
+# Written via a temp file and replace, so a crash mid-write cannot leave
+# truncated JSON behind: _read_remembered treats unreadable data as an
+# empty set, which would forget snaps that still need deleting.
 def _write_remembered(names: set[str]) -> None:
     path = Path(settings.cms_left_snaps_file)
     try:
