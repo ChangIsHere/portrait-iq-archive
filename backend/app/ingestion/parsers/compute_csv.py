@@ -47,6 +47,9 @@ class ComputeCsvParser(LogParser):
         )
 
 
+# The module-level functions below delegate to one shared instance so the
+# registry's function-style API and the class API can never drift apart:
+# both see the same always-False sniff() until a real sample exists.
 _PARSER = ComputeCsvParser()
 
 
