@@ -90,6 +90,9 @@ class LocalImportSource(LogSource):
             raise SourceError(f"{remote.name} is no longer at {src}.")
         dest_dir.mkdir(parents=True, exist_ok=True)
         dest = dest_dir / remote.name
+        # Copy to a .part sibling first and rename only on success, so a
+        # failed or interrupted copy never leaves a truncated file at the
+        # destination name for ingestion to pick up as if it were complete.
         tmp = dest.with_name(dest.name + ".part")
         try:
             shutil.copyfile(src, tmp)
