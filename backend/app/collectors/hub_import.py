@@ -22,6 +22,10 @@ class HubImportCollector(Collector):
     display_name = "Hub log import"
     description = "Accepts a hub log a field engineer already pulled by hand."
 
+    # target_ip is accepted only to satisfy the Collector interface; this
+    # path must never open a network connection to the hub. Failing loudly
+    # here is safer than silently pretending a manual upload was collected.
+    # — Chang Zhou
     def run(self, target_ip: str) -> CollectorResult:
         raise NotImplementedError(
             "TODO: accept an uploaded hub log file (from a field engineer who "
