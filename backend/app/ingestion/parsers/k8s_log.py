@@ -50,6 +50,9 @@ SNIFF_LINES = 20
 
 def infer_severity(message: str) -> Optional[str]:
     """Best-effort severity from a log message, or None if no signal."""
+    # Most structured signal first: a klog prefix beats a level= key, which
+    # beats a bare leading word. The keyed search is capped at 300 chars so
+    # a level= mentioned later in the message body cannot override the head.
     m = _GLOG_RE.match(message)
     if m:
         return _GLOG_LEVELS[m.group(1)]
