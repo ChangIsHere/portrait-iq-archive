@@ -27,6 +27,8 @@ from app.sources.base import ALLOWED_SUFFIXES, LogSource, RemoteFile, SourceErro
 
 log = logging.getLogger(__name__)
 
+# The depth cap bounds the folder walk: a deeply nested shared folder
+# cannot turn one listing into an unbounded crawl of the Box tree.
 MAX_DEPTH = 3      # subfolders to walk below BOX_FOLDER_ID
 PAGE_SIZE = 1000   # Box's maximum for folder listings
 
