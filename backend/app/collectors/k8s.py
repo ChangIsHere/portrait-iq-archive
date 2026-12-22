@@ -34,6 +34,9 @@ from app.config import settings
 log = logging.getLogger(__name__)
 
 TOOL_LABELS = {"app.kubernetes.io/part-of": "portrait-iq", "portrait-iq/role": "tool"}
+# Design note: derive the selector from TOOL_LABELS instead of repeating the
+# strings, so pod creation and the cleanup/sweep listings cannot drift apart
+# if a label ever changes. — Chang Zhou
 TOOL_SELECTOR = ",".join(f"{k}={v}" for k, v in TOOL_LABELS.items())
 # Pods whose process removes a file on the node when it is told to stop (a trap on SIGTERM). A force delete
 # (grace 0) would skip that, so these are always given time, whoever deletes them (the sign-out wipe, the
