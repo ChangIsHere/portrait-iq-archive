@@ -112,6 +112,9 @@ class GrafanaClient:
         return self._get(f"/api/datasources/proxy/uid/{uid}/api/v1/alerts")
 
 
+# Every query above aggregates to a single series, so the first result is
+# the scalar. An empty result stays None rather than 0: "no exporter data"
+# must not read as a healthy 0% in the summary or skip a warning. — Chang Zhou
 def _instant_value(prom_response) -> float | None:
     """The scalar from a Prometheus instant-query response, or None."""
     try:
