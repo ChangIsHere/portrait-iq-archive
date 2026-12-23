@@ -55,6 +55,9 @@ class PortraitCsvParser(LogParser):
     name = "portrait_csv"
     source = "portrait"
 
+    # Subset, not equality: extra or reordered columns still sniff as
+    # Portrait, because parse() looks columns up by name. Only the
+    # columns the mapping cannot do without are required here.
     def sniff(self, path: Path) -> bool:
         try:
             with open_text(path) as fh:
