@@ -82,6 +82,10 @@ def harvest_csv(path: Path) -> dict[str, Sighting]:
             name = row[i_name].strip() if i_name is not None else ""
             name = None if name in _PLACEHOLDER_NAMES else name
             host = (row[i_host].strip() or None) if i_host is not None else None
+            # Rows may arrive out of order: first_seen always takes the
+            # minimum, but names only move forward with last_seen, so an
+            # older row cannot undo a rename. A placeholder name (None
+            # here) keeps the name already known instead of clearing it.
             seen = found.get(device_id)
             if seen is None:
                 found[device_id] = Sighting(name, host, ts, ts)
