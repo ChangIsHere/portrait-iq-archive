@@ -64,6 +64,9 @@ def validate_file(path: Path, parser_name: Optional[str], max_reject_rate: float
 
     if report.rows_read == 0:
         return FileValidation(path.name, parser.name, False, "no log rows found", report)
+    # Accounting is checked before the reject rate: if rows were lost or
+    # double-counted, the rate itself can't be trusted, and that parser
+    # bug should be reported instead of a threshold failure.
     if not report.accounted_for:
         return FileValidation(
             path.name, parser.name, False,
