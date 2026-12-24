@@ -103,6 +103,9 @@ def parse_fields_cut(text: str) -> tuple[list[Packet], bool]:
             proto, sport, dport = "udp", _port(usp), _port(udp_)
         else:
             proto, sport, dport = "other", None, None
+        # The cap is checked only after a row parses as a real packet, so
+        # `cut` means another valid packet really followed the kept ones,
+        # not just trailing junk lines in tshark's output. — Chang Zhou
         if len(packets) >= MAX_PACKETS:
             return packets, True
         packets.append(Packet(n, t, src or "?", dst or "?", sport, dport, proto, _true(rst)))
