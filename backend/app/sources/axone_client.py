@@ -102,6 +102,9 @@ class AxoneLogExportClient:
         if end - start > MAX_DATE_RANGE:
             raise SourceError("All-device log queries can cover at most 1 hour.")
         params = self._range(start, end)
+        # Compare the formatted timestamps, not the raw datetimes: the
+        # same-hour rule applies in the API's timezone, and format_ts has
+        # already converted into it (the 13-char prefix is date + hour).
         if params["startTimestamp"][:13] != params["endTimestamp"][:13]:
             raise SourceError("All-device log queries must start and end within the same hour (e.g. 09:00 to 09:59).")
         return self._with_category(params, event_category)
