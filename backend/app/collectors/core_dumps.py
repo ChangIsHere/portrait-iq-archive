@@ -111,6 +111,9 @@ def container_sources(pods: list, namespace: str, folder: str) -> Found:
             cname = _get(c, "name") or "?"
             where = f"{namespace}/{name}/{cname}"
             # The mount at the folder itself, or the closest one above it.
+            # Longest match wins: a nested mount shadows its parent in the
+            # container, so the shorter path would read the wrong volume.
+            # — Chang Zhou
             best = None
             for m in _get(c, "volume_mounts") or []:
                 mp = posixpath.normpath(_get(m, "mount_path") or "")
