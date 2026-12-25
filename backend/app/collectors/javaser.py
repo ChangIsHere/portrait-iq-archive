@@ -315,6 +315,9 @@ class _Reader:
         if desc is None:
             raise JavaSerError("array without a class description")
         arr = JavaArray(desc.name, [])
+        # Handle first, elements after: an element may back-reference the
+        # array itself, and handle numbers follow stream order, so taking
+        # this one late would shift every later reference.
         self.new_handle(arr)
         n = self.unpack(">i", 4)
         code = desc.name[1:2] if desc.name.startswith("[") else "L"
