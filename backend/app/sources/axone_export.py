@@ -187,6 +187,9 @@ class AxoneLogExportSource(LogSource):
                     # Stop at the next hour boundary of the API's clock: start and
                     # end must share an hour there.
                     piece_end = min(_next_api_hour(cursor, tz), end)
+                # Windows are half-open, so starting the next piece at this
+                # piece's end tiles the range exactly: no gap, no overlap,
+                # and no minute fetched twice.
                 windows.append(window_file(self.id, scope, cursor, piece_end))
                 cursor = piece_end
         return windows
