@@ -180,6 +180,10 @@ class PrometheusTsdbCollector(Collector):
                 safe_reason="Prometheus returned a snapshot name we cannot use safely.")
         return name
 
+    # Placeholder replacement instead of str.format: the shell script is full
+    # of braces (${p#$SRC/} and friends) that format would try to parse, and
+    # only these four values are ours to substitute -- snap and out_path are
+    # shlex-quoted, cap and comp come from validated settings.
     def _export_script(self, out_path: str, cap_kb: int, comp_cmd: str, snap: str) -> str:
         return (_EXPORT_SH
                 .replace("__SNAP__", shlex.quote(snap))
