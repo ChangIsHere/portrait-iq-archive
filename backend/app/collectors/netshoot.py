@@ -85,6 +85,9 @@ class NetshootCollector(Collector):
         if unknown:
             raise PluginConfigError(f"netshoot does not accept options: {unknown}")
         ports = self._list(options, "ports", self.DEFAULT_PORTS)
+        # bool is an int subclass in Python, so True/False would otherwise
+        # slip through as ports 1/0; the check-interval guard below repeats
+        # the same exclusion for the same reason.
         if not all(isinstance(p, int) and not isinstance(p, bool) and 1 <= p <= 65535 for p in ports):
             raise PluginConfigError("Ports to check (ports) must be whole numbers from 1 to 65535.")
         dns_names = self._list(options, "dns_names", self.DEFAULT_DNS_NAMES)
