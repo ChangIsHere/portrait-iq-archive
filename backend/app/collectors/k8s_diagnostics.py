@@ -180,6 +180,10 @@ def _pod(p) -> dict:
     }
 
 
+# Design note: event timestamps are tried newest-meaning first, because
+# aggregated events keep updating last_timestamp while first_timestamp stays
+# at the first occurrence; sorting and the MAX_EVENTS cut key off this value,
+# so the older field would bury still-active warnings. — Chang Zhou
 def _event_time(e):
     return (_get(e, "last_timestamp") or _get(e, "event_time") or _get(e, "first_timestamp")
             or _get(e, "metadata.creation_timestamp"))
