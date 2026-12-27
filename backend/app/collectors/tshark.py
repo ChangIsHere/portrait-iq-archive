@@ -259,6 +259,9 @@ class TsharkCollector(Collector):
             raise PluginError(
                 f"tshark: the capture is {size_mb:.0f} MB, over this job's {self.limits.max_output_mb} MB limit"
             )
+        # editcap runs either way so the stored artifact is always pcapng;
+        # with headers_only it also truncates the upload to HEADER_SNAPLEN,
+        # so importing a full capture cannot bypass the snaplen limit.
         if self.headers_only:
             _wireshark_tool(
                 "editcap", ["-F", "pcapng", "-s", str(self.HEADER_SNAPLEN), str(src), str(dest)],
