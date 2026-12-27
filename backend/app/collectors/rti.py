@@ -610,6 +610,10 @@ def summarize_admin_console(xml_bytes: bytes) -> dict:
                 **counts,
             })
 
+    # Topics whose participant carried no domain_id sort after the known
+    # domains: the leading is-None flag keeps None out of the int comparison
+    # (which would raise) while (domain, name) still orders the rest.
+    # — Chang Zhou
     topic_list = [
         {"domain_id": d, "topic": n, **v}
         for (d, n), v in sorted(topics.items(), key=lambda kv: (kv[0][0] is None, kv[0]))
