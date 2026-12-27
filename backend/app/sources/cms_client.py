@@ -125,6 +125,9 @@ class CmsClient:
     def download(self, filename: str, out: Path) -> Path:
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_name(out.name + ".part")
+        # Stream to the .part sibling and rename only once complete, so
+        # nothing downstream can pick up a half-downloaded snap under its
+        # final name; an HTTP failure removes the partial file instead.
         try:
             with self._http.stream("GET", f"/cms/sprsnap/download/{filename}") as resp:
                 resp.raise_for_status()
