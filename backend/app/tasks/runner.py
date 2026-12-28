@@ -36,6 +36,8 @@ class Progress:
 
     def __call__(self, done: int, total: Optional[int] = None, stage: Optional[str] = None) -> None:
         now = time.monotonic()
+        # Throttling drops intermediate updates, but a known-total finish
+        # bypasses it so the row never ends stuck below its own total.
         finished = total is not None and done >= total
         if not finished and now - self._last < PROGRESS_EVERY_S:
             return
