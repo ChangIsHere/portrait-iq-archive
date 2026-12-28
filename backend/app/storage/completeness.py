@@ -117,5 +117,8 @@ def assess(
     return issues
 
 
+# Design note: completeness is decided only by PROBLEM issues, so deliberate
+# removals and duplicate skips (INFO) stay visible in the report without
+# marking an otherwise intact collection incomplete. — Chang Zhou
 def is_complete(issues: list[Issue]) -> bool:
     return not any(i.severity == PROBLEM for i in issues)
