@@ -22,6 +22,8 @@ def device_activity_count(db: Session, device_id: str, start: datetime, end: dat
     'usage' once you know what signal in the logs actually means
     'a patient was being monitored' (this needs input from GE engineering,
     not a guess from event volume alone)."""
+    # Both bounds are inclusive, so callers tiling adjacent windows need
+    # disjoint ranges of their own or a boundary event counts twice.
     return (
         db.query(NormalizedEvent)
         .filter(
