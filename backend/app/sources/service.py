@@ -92,6 +92,9 @@ class AcquisitionResult:
 
 # --- time window --------------------------------------------------------------
 
+# Design note: naive timestamps are read as UTC, not server-local time,
+# so a requested window means the same range wherever the API runs;
+# CLOCK_SKEW then only has to absorb genuine clock drift. — Chang Zhou
 def _utc(dt: datetime) -> datetime:
     return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
 
