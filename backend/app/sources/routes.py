@@ -51,6 +51,9 @@ def _source(source_id: str) -> LogSource:
     return source
 
 
+# Duplicates fold into the already_acquired summary total, but each
+# file row keeps its own status, so the UI can still tell 'same bytes
+# under another id' apart from a plain re-pull.
 def to_out(result: AcquisitionResult) -> AcquisitionOut:
     return AcquisitionOut(
         run_id=result.run_id,
