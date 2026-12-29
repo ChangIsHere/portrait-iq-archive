@@ -31,6 +31,8 @@ FACET_LIMIT = 200
 
 # --- search -------------------------------------------------------------------
 
+# Backslash is escaped first on purpose: doing it after % and _ would
+# double the escapes just added for them and match the wrong text.
 def _like_pattern(text: str) -> str:
     """Substring pattern with the user's % and _ treated literally."""
     escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
