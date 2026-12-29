@@ -33,6 +33,8 @@ def create_task(db: Session, *, kind: str, actor: str, session_id: Optional[str]
     if kind not in KINDS:
         raise ValueError(f"unknown task kind {kind!r}")
     if reuse_active and scope is not None:
+        # Oldest match wins, so a repeat request attaches to the run
+        # already in flight instead of queueing a second scan behind it.
         existing = (db.query(BackgroundTask)
                     .filter(BackgroundTask.kind == kind, BackgroundTask.scope == scope,
                             BackgroundTask.status.in_(ACTIVE))
