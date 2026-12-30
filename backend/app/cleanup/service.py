@@ -130,6 +130,9 @@ def pod_in_use(phase: str, job: Job | None) -> bool:
     return job is None or job.status in ACTIVE_JOB_STATUSES
 
 
+# Pending outranks busy/unchecked on purpose: if there is a choice the
+# engineer can make now, that is the state to show, even while a run is
+# active or the cluster is unreachable for other pods. — Chang Zhou
 def _state(s: Status, db: Session) -> str:
     if s.pending:
         return "pending"
