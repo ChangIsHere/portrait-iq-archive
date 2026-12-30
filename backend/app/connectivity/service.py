@@ -51,6 +51,9 @@ def _resolve(target: str) -> list[ResolvedEndpoint]:
         type=socket.SOCK_STREAM,
     )
     endpoints: list[ResolvedEndpoint] = []
+    # getaddrinfo can repeat an address; dedupe before _check_port splits
+    # its timeout across endpoints, so a duplicate does not steal budget
+    # from a distinct address that might actually answer.
     seen: set[tuple[int, tuple]] = set()
     for family, socket_type, protocol, _, address in addresses:
         key = (family, address)
