@@ -191,6 +191,8 @@ def build_filter(
 # Unlike OFFSET, this neither skips nor repeats rows when new events arrive
 # between requests, and stays fast on page 5,000.
 
+# Padding is stripped for a cleaner URL value; decode_cursor restores
+# it from the length alone, so the cursor needs no escaping in a query.
 def encode_cursor(timestamp: datetime, event_id: int) -> str:
     raw = f"{timestamp.isoformat()}|{event_id}".encode("ascii")
     return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
