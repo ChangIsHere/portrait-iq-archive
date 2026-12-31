@@ -30,4 +30,7 @@ def lookup_signal(rule_id: str) -> KnowledgeMatch:
     """Always returns unconfirmed for now — there is no manual corpus to
     search yet. Never invent a confirmed-looking match here; an honest
     'we don't know' is worth more than a plausible-sounding guess."""
+    # rule_id is deliberately unused until a corpus exists: keeping it in
+    # the signature now means callers need no change when the real lookup
+    # lands, and empty actions tells them to fall back to draft_actions.
     return KnowledgeMatch(status="unconfirmed", manual_ref=None, actions=[])
