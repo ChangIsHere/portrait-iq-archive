@@ -100,6 +100,9 @@ def _floor(ts: datetime, bucket: str) -> datetime:
 
 
 def _bucket_count(start: datetime, end: datetime, bucket: str) -> int:
+    # Flooring start first means a partial first bucket still counts as a
+    # bar, and the +1 below counts the bucket holding end itself — so a
+    # period inside one bucket is 1, never 0.
     first = _floor(start, bucket)
     seconds = max(0.0, (end - first).total_seconds())
     return int(seconds // BUCKET_SECONDS[bucket]) + 1
