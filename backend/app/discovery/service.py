@@ -150,6 +150,10 @@ def classify(ip: str, peer: _Peer | None, mac: str | None) -> Found:
         for d in domains:
             found.evidence.append(f"RTI domain {d} ({DOMAIN_NAMES[d]})")
         roles = [DOMAIN_ROLES[d] for d in domains if d in DOMAIN_ROLES]
+        # Only a single unambiguous role names the device: a peer seen on
+        # both hub and viewer domains stays "unknown" (with both domains
+        # still listed as evidence) rather than guessing which it is.
+        # — Chang Zhou
         if len(set(roles)) == 1:
             found.kind = roles[0]
         ports = sorted(peer.to_node, key=lambda s: (s.split()[0], int(s.split()[1])))
