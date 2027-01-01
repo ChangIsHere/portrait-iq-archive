@@ -111,6 +111,10 @@ def prune_old_runs(keep: int, max_total_mb: int, protect: frozenset[str] = froze
     total = sum(s for _, s in sized)
     cap = max_total_mb * 1024 * 1024
     removed: list[str] = []
+    # With no size cap (cap == 0) the break below never fires, so keep-only
+    # retention still removes everything past the newest `keep` folders.
+    # `total` only drops after a delete succeeds, so a folder that could
+    # not be removed never counts as space already reclaimed. — Chang Zhou
     for path, size in reversed(sized):                            # oldest first
         if cap and total <= cap:
             break
