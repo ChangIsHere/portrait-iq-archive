@@ -76,6 +76,10 @@ def save(stream: BinaryIO, kind: str, *, checked: bool = False) -> tuple[str, in
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_name(dest.name + ".part")
     size = 0
+    # Write to a .part sibling first and rename only once the whole file
+    # passes: a partial or oversized upload never appears at the final
+    # path. The 0o600 mode is set at creation, before any bytes land,
+    # so the capture is never briefly readable by other users.
     try:
         fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
         with os.fdopen(fd, "wb") as f:
