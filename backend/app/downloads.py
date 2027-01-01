@@ -56,6 +56,10 @@ def ticket_user(raw: str | None, file_id: str) -> User | None:
     secret = _secret()
     if not raw or not secret:
         return None
+    # Check the signature before parsing the payload: nothing inside an
+    # unsigned or forged ticket (file, expiry, session) is ever trusted.
+    # The file binding is then compared against the file nginx actually
+    # asked for, so a ticket minted for one file cannot fetch another.
     try:
         ver, payload, sig = raw.split(".")
         if ver != "d1" or not hmac.compare_digest(sig, _sign(payload, secret)):
