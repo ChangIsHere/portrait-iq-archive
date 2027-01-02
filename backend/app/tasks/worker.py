@@ -21,6 +21,8 @@ def main(argv: list[str]) -> int:
         os.nice(int(settings.background_task_nice))
     except (OSError, AttributeError):          # not allowed, or not POSIX: carry on at normal priority
         logging.getLogger(__name__).info("could not lower the worker's priority")
+    # Imported here, after the usage check and the priority drop, so a bad
+    # invocation exits without loading the database and task machinery.
     from app.db import engine
     from app.tasks.runner import execute
     execute(engine, argv[1])
