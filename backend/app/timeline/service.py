@@ -47,6 +47,8 @@ class Window:
         d = timedelta(seconds=seconds)
         return Window(self.start + d, self.end + d)
 
+    # Inclusive at both ends: windows that only touch at one instant still
+    # overlap, so their gap is 0 rather than a spurious one-instant miss.
     def overlaps(self, other: "Window") -> bool:
         return self.start <= other.end and other.start <= self.end
 
