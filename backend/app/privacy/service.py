@@ -33,6 +33,9 @@ def _in_collection(job_id: Optional[str]):
     return E.job_id.is_(None) if job_id == UNASSIGNED else E.job_id == job_id
 
 
+# An event counts as unscanned not only when it was never scanned, but also
+# when an older scanner judged it: bumping SCANNER_VERSION therefore makes
+# every previously scanned event eligible for rescan automatically.
 def _needs_scan():
     return or_(E.privacy_scan_version.is_(None), E.privacy_scan_version < SCANNER_VERSION)
 
