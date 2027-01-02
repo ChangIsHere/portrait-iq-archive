@@ -208,6 +208,10 @@ def exports_root() -> Path:
     return Path(settings.job_output_dir) / EXPORTS_DIRNAME
 
 
+# The export id comes from the URL, so it is shape-checked here, before any
+# path is built from it: a "../" or absolute id can never reach the filesystem
+# as a folder. Legacy ids get the same check on their job-id part.
+# — Chang Zhou
 def export_dir(export_id: str) -> Path:
     """The folder for one export id. ValueError for anything that is not a valid id (it comes from the URL)."""
     if export_id.startswith(LEGACY_PREFIX):
